@@ -1,4 +1,4 @@
-import Card from "@mui/material/card"
+import Card from "@mui/material/Card"
 import Button from "@mui/material/Button"
 import { Mail, Github, Linkedin, Download } from "lucide-react"
 
