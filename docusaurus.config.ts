@@ -5,8 +5,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'Raúl Backend Documentación',
-  tagline: 'Dinosaurs are cool',
+  title: 'Raúl Backend Developer',
+  tagline: 'Doc Raul',
   favicon: 'img/nest.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -34,6 +34,19 @@ const config: Config = {
     defaultLocale: 'es',
     locales: ['es'],
   },
+  //configuracion del plugin de tailwindcss
+  plugins: [
+    async function myPlugin(context, options) {
+      return {
+        name: "docusaurus-tailwindcss",
+        configurePostCss(postcssOptions) {
+          postcssOptions.plugins.push(require("tailwindcss"));
+          postcssOptions.plugins.push(require("autoprefixer"));
+          return postcssOptions
+        }
+      }
+    }
+  ],
 
   presets: [
     [
@@ -42,17 +55,17 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
+        // blog: {
+        //   showReadingTime: true,
+        //   feedOptions: {
+        //     type: ['rss', 'atom'],
+        //     xslt: true,
+        //   },
+        //   // Useful options to enforce blogging best practices
+        //   onInlineTags: 'warn',
+        //   onInlineAuthors: 'warn',
+        //   onUntruncatedBlogPosts: 'warn',
+        // },
         theme: {
           customCss: './src/css/custom.css',
         },
@@ -71,55 +84,64 @@ const config: Config = {
       logo: {
         alt: 'Logo super duper especial',
         src: 'img/earphone-svgrepo-com.svg',
+        width: 35
       },
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'navSidebar',
-          position: 'left',
-          label: 'Apis',
-        },
-        {to: '/blog', label: 'Blog', position: 'left'},
+        // {
+        //   type: 'docSidebar',
+        //   sidebarId: 'tutorialSidebar',
+        //   position: 'left',
+        //   label: 'Inicio',
+        // },
+        { href: '/#hero', label: 'Inicio', position: 'left' },
+        { href: '/#about', label: 'Sobre mi', position: 'left' },
+        { href: '/#documentation', label: 'Proyectos', position: 'left' },
         {
           href: 'https://github.com/Rulo77',
           label: 'GitHub',
           position: 'right',
         },
-      ],
-    },
-    footer: {
-      style: 'dark',
-      links: [
         {
-          className: 'clase-p',
-          items: [
-            {
-              label: 'LinkedIn',
-              to: '/',
-            },
-          ],
-        },
-        {
-          items: [
-            {
-              label: 'Github',
-              to: '/',
-            },
-          ],
-        },
-        {
-          items: [
-            {
-              label: 'YouTube',
-              to: '/',
-            },
-          ],
+          href: 'https://www.linkedin.com/in/gomezraulcoder/',
+          label: 'Linkedin',
+          position: 'right',
         },
       ],
     },
+    //footer: {
+      // style: 'dark',
+      // links: [
+      //   {
+      //     className: 'clase-p',
+      //     items: [
+      //       {
+      //         label: 'LinkedIn',
+      //         to: '/',
+      //       },
+      //     ],
+      //   },
+      //   {
+      //     items: [
+      //       {
+      //         label: 'Github',
+      //         to: '/',
+      //       },
+      //     ],
+      //   },
+      //   {
+      //     items: [
+      //       {
+      //         label: 'YouTube',
+      //         to: '/',
+      //       },
+      //     ],
+      //   },
+      // ],
+    //},
     prism: {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
+      defaultLanguage: 'es'
     },
   } satisfies Preset.ThemeConfig,
 };
